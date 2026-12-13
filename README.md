@@ -15,14 +15,14 @@ The repository is self-contained. It includes the data needed for Table 1 and an
    ```
 3. Download or clone this repository:
    ```bash
-   git clone https://github.com/<your-username>/jack-et-al-2025-table1-replication.git
-   cd jack-et-al-2025-table1-replication
+   git clone https://github.com/sisalzer/jack-et-al-2025-table1-replication.git
+   cd sihs_jack-et-al-2025-table1-replication
    ```
 4. Run the script **from the repository's top folder**:
    ```bash
    Rscript code/01_table1.R
    ```
-   In RStudio, open the project folder, set the working directory to it (`Session > Set Working Directory > To Project Directory`), and source `code/01_table1.R`.
+   In RStudio or VSCode, open the repository folder, set the working directory as your project or workspace, confirm with getwd(), that R is in the repository's top folder, and run code/01_table.R. 
 
 The script runs in a few seconds. It prints the replicated table, compares it with the published table, and saves the results to `output/`.
 
@@ -32,8 +32,8 @@ The script runs in a few seconds. It prints the replicated table, compares it wi
 .
 ├── README.md
 ├── code/
-│   ├── 00_make_data_subset.R   # documents how data/table1_data.csv was built (not needed to run)
-│   └── 01_table1.R             # reproduces Table 1  <-- run this
+│   ├── 00_make_data_subset.R   # documents how data/table1_data.csv was built (not needed to run; to re-run, edit the two paths at the top)
+│   └── 01_table1.R             # reproduces Table 1  <-- run this, edit the working directory at the top of the script to your wd
 ├── data/
 │   └── table1_data.csv         # farmer-level data (1,676 rows, 14 variables)
 └── output/
