@@ -8,15 +8,21 @@
 # "Money (Not) to Burn", AEA Data and Code Repository,
 # https://doi.org/10.3886/E195486V1
 # File: Data/Analysis/dataset_for_analysis.dta (built by the authors' 0_master.do)
-#
-# To rerun: set `source_dta` to the location of that file on your machine.
 # =============================================================================
 
 library(haven)
 library(readr)
 
-source_dta <- "path/to/Replication package/Data/Analysis/dataset_for_analysis.dta"
+# ---- Paths: edit these two lines for your machine ----------------------------
+# Folder containing the authors' replication package
+package_dir <- "/Users/sophiasalzer/Documents/ARE_FQ_26/ARE_202A/replication/Replication package_2024-09-20"
+# Folder containing this repository
+repo_dir    <- "/Users/sophiasalzer/Documents/ARE_FQ_26/ARE_202A/replication/sihs_jack-et-al-2025-table1-replication"
 
+source_dta <- file.path(package_dir, "Data", "Analysis", "dataset_for_analysis.dta")
+output_csv <- file.path(repo_dir, "data", "table1_data.csv")
+
+# ---- Variables needed for Table 1 -------------------------------------------
 keep <- c(
   # identifiers
   "village_id",
@@ -33,6 +39,9 @@ keep <- c(
   "el_used_seeder"            # (5) used Happy Seeder (endline)
 )
 
+# ---- Build and save the subset ----------------------------------------------
 d <- read_dta(source_dta)[, keep]
 d <- zap_labels(zap_formats(d))
-write_csv(d, "data/table1_data.csv", na = "")
+write_csv(d, output_csv, na = "")
+
+cat("Saved", nrow(d), "rows and", ncol(d), "columns to", output_csv, "\n")
