@@ -13,6 +13,14 @@
 # Run from the repository root:  Rscript code/01_table1.R
 # =============================================================================
 
+# ---- 0. set local wd, load libraries -----------------------------------------
+
+# set wd to repository root so that relative paths work (replace with your own path)
+# setwd("/Users/sophiasalzer/Documents/ARE_FQ_26/ARE_202A/replication/sihs_jack-et-al-2025-table1-replication")
+
+# install packages
+install.packages(c("sandwich", "lmtest"))
+
 suppressPackageStartupMessages({
   library(sandwich)  # cluster-robust variance
   library(lmtest)    # coeftest
