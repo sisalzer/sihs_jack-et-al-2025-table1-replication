@@ -6,6 +6,8 @@ This repository reproduces **Table 1 ("Contract Compliance, Not Burning, and CRM
 
 The repository is self-contained. It includes the data needed for Table 1 and an R script that estimates every number in the table. You do not need Stata or the original replication package.
 
+My write-up is included in the root folder (*write_up.md*). 
+
 ## Quick start
 
 1. Install [R](https://cran.r-project.org/) (version 4.0 or later).
